@@ -4,7 +4,7 @@
     // https://github.com/tsconfig/bases#node-22-tsconfigjson
     "extends": "@tsconfig/node22/tsconfig.json",
     "compilerOptions": {
-        // do not compile anything; this file is just to configure type checking
+        // do not compile anything, this file is just to configure type checking
         "noEmit": true,
 
         // check JS files
@@ -13,6 +13,10 @@
 
         // This is necessary for the automatic typing of the adapter config
         "resolveJsonModule": true,
+
+        // @tsconfig/node22 only includes the Node.js typings, so the typings
+        // of the test runner (mocha, installed with @iobroker/testing) must be listed here
+        "types": ["node", "mocha"],
 
         // If you want to disable the stricter type checks (not recommended), uncomment the following line
         // "strict": false,
@@ -24,13 +28,15 @@
         // "noUnusedLocals": true,
         // "noUnusedParameters": true,
         "useUnknownInCatchVariables": false,
-        "types": ["@iobroker/types", "node", "mocha"]
+
     },
     "include": [
         "**/*.js",
-        "**/*.d.ts"
+        "**/*.d.ts",
+        "tasks.ts"
     ],
     "exclude": [
+        "src-widgets/**",
         "node_modules/**",
         "widgets/**"
     ]

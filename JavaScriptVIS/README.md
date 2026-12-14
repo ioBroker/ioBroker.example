@@ -58,6 +58,9 @@ When creating state objects, it is important to use the correct role for the sta
 Several npm scripts are predefined for your convenience. You can run them using `npm run <scriptname>`
 | Script name | Description |
 |-------------|-------------|
+| `build` | Compile the vis-2 widgets. |
+| `build:widgets` | Compile the vis-2 widgets in `src-widgets` into `widgets`. |
+| `lint:widgets` | Runs `ESLint` for the vis-2 widgets. |
 | `test:js` | Executes the tests you defined in `*.test.js` files. |
 | `test:package` | Ensures your `package.json` and `io-package.json` are valid. |
 | `test:integration` | Tests the adapter startup with an actual instance of ioBroker. |
@@ -66,6 +69,16 @@ Several npm scripts are predefined for your convenience. You can run them using 
 | `lint` | Runs `ESLint` to check your code for formatting errors and potential bugs. |
 | `translate` | Translates texts in your adapter to all required languages, see [`@iobroker/adapter-dev`](https://github.com/ioBroker/adapter-dev#manage-translations) for more details. |
 | `release` | Creates a new release, see [`@alcalzone/release-script`](https://github.com/AlCalzone/release-script#usage) for more details. |
+
+### Developing the vis-2 widgets
+The widgets are React components in [`src-widgets/src`](src-widgets/src), written in TypeScript. They are bundled with
+[Vite](https://vite.dev/) and module federation, so vis-2 can load them at runtime.
+`npm run build:widgets` installs the dependencies in `src-widgets` (if needed), builds the widgets and copies them to
+`widgets/template`. The folder `widgets` is published on npm, but not committed to git.
+
+To add a widget, create a new component in `src-widgets/src`, add it to `exposes` in `src-widgets/vite.config.ts` and to
+`components` of `common.visWidgets` in `io-package.json`. The texts of the widgets are translated in `src-widgets/src/i18n`.
+More examples can be found in the [widget set template](https://github.com/ioBroker/ioBroker.vis-2-widgets-react-template).
 
 ### Writing tests
 When done right, testing code is invaluable, because it gives you the 
