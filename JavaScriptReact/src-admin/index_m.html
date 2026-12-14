@@ -3,24 +3,25 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <!-- in the Vite dev server (port 3000) socket.io is loaded from ioBroker admin; replaced by a static script tag during the build -->
+        <title>Template (JavaScript) settings</title>
         <script>
-            const script = document.createElement('script');
-            window.registerSocketOnLoad = cb => {
+            const script = document.createElement("script");
+            window.registerSocketOnLoad = function (cb) {
                 window.socketLoadedHandler = cb;
             };
-            const query = Object.fromEntries(new URLSearchParams(window.location.search));
-            script.onload = () => window.socketLoadedHandler?.();
+            script.onload = function () {
+                typeof window.socketLoadedHandler === "function" && window.socketLoadedHandler();
+            };
+            // socket.io is delivered by the admin instance, on the development server (port 3000) by the one on port 8081
             script.src =
-                window.location.port === '3000'
-                    ? `${window.location.protocol}//${query.host || window.location.hostname}:${query.port || 8081}/lib/js/socket.io.js`
-                    : './../../lib/js/socket.io.js';
+                window.location.port === "3000"
+                    ? window.location.protocol + "//" + window.location.hostname + ":8081/lib/js/socket.io.js"
+                    : "../../lib/js/socket.io.js";
             document.head.appendChild(script);
         </script>
-        <title>ioBroker template</title>
     </head>
     <body>
-        <div class="m adapter-container" id="root"></div>
-        <script type="module" src="/src/index.jsx"></script>
+        <div id="root"></div>
+        <script type="module" src="./src/index.jsx"></script>
     </body>
 </html>

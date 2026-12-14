@@ -1,148 +1,37 @@
-import React from "react";
-import {
-	Checkbox,
-	FormControl,
-	FormControlLabel,
-	FormHelperText,
-	Input,
-	MenuItem,
-	Select,
-	TextField,
-} from "@mui/material";
+import type React from "react";
+import { Box, Checkbox, FormControlLabel, TextField } from "@mui/material";
 import { I18n } from "@iobroker/gui-components";
 
-const styles = {
-	input: {
-		marginTop: 0,
-		minWidth: 400,
-	},
-	button: {
-		marginRight: 20,
-	},
-	card: {
-		maxWidth: 345,
-		textAlign: "center",
-	},
-	media: {
-		height: 180,
-	},
-	column: {
-		display: "inline-block",
-		verticalAlign: "top",
-		marginRight: 20,
-	},
-	columnLogo: {
-		width: 350,
-		marginRight: 0,
-	},
-	columnSettings: {
-		width: "calc(100% - 370px)",
-	},
-	controlElement: {
-		//background: "#d2d2d2",
-		marginBottom: 5,
-	},
-} satisfies Record<string, React.CSSProperties>;
-
 interface SettingsProps {
+	/** The configuration of the adapter instance (native part of the instance object) */
 	native: Record<string, any>;
-
+	/** Changes one value of the configuration */
 	onChange: (attr: string, value: any) => void;
 }
 
-interface SettingsState {
-	// add your state properties here
-	dummy?: undefined;
-}
-
-class Settings extends React.Component<SettingsProps, SettingsState> {
-	constructor(props: SettingsProps) {
-		super(props);
-		this.state = {};
-	}
-
-	renderInput(title: AdminWord, attr: string, type: string): React.JSX.Element {
-		return (
-			<TextField
-				label={I18n.t(title)}
-				style={{ ...styles.input, ...styles.controlElement }}
-				value={this.props.native[attr]}
-				type={type || "text"}
-				onChange={e => this.props.onChange(attr, e.target.value)}
-				margin="normal"
-			/>
-		);
-	}
-
-	renderSelect(
-		title: AdminWord,
-		attr: string,
-		options: { value: string; title: AdminWord }[],
-		style?: React.CSSProperties,
-	): React.JSX.Element {
-		return (
-			<FormControl
-				style={{
-					paddingTop: 5,
-					...styles.input,
-					...styles.controlElement,
-					...style,
-				}}
-			>
-				<Select
-					value={this.props.native[attr] || "_"}
-					onChange={e => this.props.onChange(attr, e.target.value === "_" ? "" : e.target.value)}
-					input={
-						<Input
-							name={attr}
-							id={`${attr}-helper`}
-						/>
-					}
-				>
-					{options.map(item => (
-						<MenuItem
-							key={`key-${item.value}`}
-							value={item.value || "_"}
-						>
-							{I18n.t(item.title)}
-						</MenuItem>
-					))}
-				</Select>
-				<FormHelperText>{I18n.t(title)}</FormHelperText>
-			</FormControl>
-		);
-	}
-
-	renderCheckbox(title: AdminWord, attr: string, style?: React.CSSProperties): React.JSX.Element {
-		return (
+/**
+ * The settings of the adapter. Add your own settings here.
+ * The labels are translated in i18n/*.json.
+ */
+export default function Settings(props: SettingsProps): React.JSX.Element {
+	return (
+		<Box sx={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 2, p: 2 }}>
 			<FormControlLabel
-				key={attr}
-				style={{
-					paddingTop: 5,
-					...styles.controlElement,
-					...style,
-				}}
 				control={
 					<Checkbox
-						checked={this.props.native[attr]}
-						onChange={() => this.props.onChange(attr, !this.props.native[attr])}
-						color="primary"
+						checked={!!props.native.option1}
+						onChange={e => props.onChange("option1", e.target.checked)}
 					/>
 				}
-				label={I18n.t(title)}
+				label={I18n.t("option1")}
 			/>
-		);
-	}
-
-	render(): React.JSX.Element {
-		return (
-			<form>
-				{this.renderCheckbox("option1", "option1")}
-				<br />
-				{this.renderInput("option2", "option2", "text")}
-			</form>
-		);
-	}
+			<TextField
+				variant="standard"
+				label={I18n.t("option2")}
+				type="text"
+				value={props.native.option2 ?? ""}
+				onChange={e => props.onChange("option2", e.target.value)}
+			/>
+		</Box>
+	);
 }
-
-export default Settings;

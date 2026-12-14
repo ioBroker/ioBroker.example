@@ -58,8 +58,10 @@ When creating state objects, it is important to use the correct role for the sta
 Several npm scripts are predefined for your convenience. You can run them using `npm run <scriptname>`
 | Script name | Description |
 |-------------|-------------|
-| `build` | Build the React admin UI in `src-admin` with Vite and copy it to `admin`. |
-| `watch` | Start the Vite dev server for the React admin UI on http://localhost:3000/index_m.html (connects to ioBroker admin on port 8081). |
+| `build` | Compile the React admin UI. |
+| `build:react` | Compile the React admin UI in `src-admin` into `admin`. |
+| `watch:react` | Compile the React admin UI on every change directly into `admin`. |
+| `lint:react` | Runs `ESLint` for the React admin UI. |
 | `test:js` | Executes the tests you defined in `*.test.js` files. |
 | `test:package` | Ensures your `package.json` and `io-package.json` are valid. |
 | `test:integration` | Tests the adapter startup with an actual instance of ioBroker. |
@@ -69,9 +71,18 @@ Several npm scripts are predefined for your convenience. You can run them using 
 | `translate` | Translates texts in your adapter to all required languages, see [`@iobroker/adapter-dev`](https://github.com/ioBroker/adapter-dev#manage-translations) for more details. |
 | `release` | Creates a new release, see [`@alcalzone/release-script`](https://github.com/AlCalzone/release-script#usage) for more details. |
 
-### Configuring the compilation
-The React admin UI lives in `src-admin` (a separate npm project) and is built with [Vite](https://vite.dev/).
-Its build is configured in `src-admin/vite.config.js`; `tasks.js` installs its dependencies, runs the build and copies the result to `admin`.
+### Developing the admin UI
+The admin UI is a React project in [`src-admin`](src-admin), written in JavaScript. It uses
+[`@iobroker/gui-components`](https://github.com/ioBroker/gui-components) with MUI and is bundled with [Vite](https://vite.dev/).
+`npm run build:react` installs the dependencies in `src-admin` (if needed), builds the admin UI and copies it to `admin`
+(`index_m.html`, `tab_m.html` and `assets`). The built files are published on npm, but not committed to git.
+
+While developing, you can either
+* run `npm run watch:react`, which builds the admin UI on every change directly into `admin`, or
+* run `npm run start` in `src-admin` and open http://localhost:3000/index_m.html. This development server uses the admin
+  of a local ioBroker installation on port 8081 and the first instance of the adapter.
+
+The settings of the adapter are defined in `src-admin/src/components/Settings.jsx`, their texts are translated in `src-admin/src/i18n`.
 
 ### Writing tests
 When done right, testing code is invaluable, because it gives you the 

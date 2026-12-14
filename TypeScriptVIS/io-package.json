@@ -63,8 +63,19 @@
 		"readme": "https://github.com/Author/ioBroker.template/blob/main/README.md",
 		"loglevel": "info",
 		"tier": 3,
+		"visWidgets": {
+			"TemplateWidgets": {
+				"i18n": "component",
+				"name": "TemplateWidgets",
+				"url": "template/customWidgets.js",
+				"bundlerType": "module",
+				"components": [
+					"TemplateWidget"
+				]
+			}
+		},
 		"restartAdapters": [
-			"vis"
+			"vis-2"
 		],
 		"mode": "daemon",
 		"type": "general",
@@ -95,7 +106,7 @@
 			{
 				"js-controller": ">=6.0.11"
 			},
-			"vis"
+			"vis-2"
 		],
 		"globalDependencies": [
 			{

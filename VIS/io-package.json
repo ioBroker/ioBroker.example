@@ -63,8 +63,19 @@
         "readme": "https://github.com/Author/ioBroker.template/blob/main/README.md",
         "loglevel": "info",
         "tier": 3,
+        "visWidgets": {
+            "TemplateWidgets": {
+                "i18n": "component",
+                "name": "TemplateWidgets",
+                "url": "template/customWidgets.js",
+                "bundlerType": "module",
+                "components": [
+                    "TemplateWidget"
+                ]
+            }
+        },
         "restartAdapters": [
-            "vis"
+            "vis-2"
         ],
         "onlyWWW": true,
         "singleton": true,
@@ -74,7 +85,7 @@
             "config": "none"
         },
         "dependencies": [
-            "vis"
+            "vis-2"
         ],
         "globalDependencies": []
     },
