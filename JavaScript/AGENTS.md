@@ -56,7 +56,26 @@ npx @iobroker/repochecker https://github.com/Author/ioBroker.template --local
 
 ## Before you add something new
 
-If the user asks for support of a device or a service, check first whether an ioBroker adapter for it already exists: the list of all adapters in [`sources-dist.json`](https://raw.githubusercontent.com/ioBroker/ioBroker.repositories/master/sources-dist.json), npm packages named `iobroker.<name>` and the [adapter requests](https://github.com/ioBroker/AdapterRequests/issues). Tell the user before duplicating an existing adapter; contributing to it is usually better.
+If the user asks for support of a device or a service, search first whether an ioBroker adapter for it already exists:
+
+- [`sources-dist.json`](https://raw.githubusercontent.com/ioBroker/ioBroker.repositories/master/sources-dist.json) (compare `meta` and `io-package.json` where useful)
+- npm packages named `iobroker.*`
+- GitHub repositories in the ioBroker org and [ioBroker Community Adapters](https://github.com/iobroker-community-adapters)
+- open and closed [adapter requests](https://github.com/ioBroker/AdapterRequests/issues)
+
+Summarize briefly for the user before you scaffold a new repository:
+
+```
+Search — device/API:
+Existing adapters:
+Recommendation: USE | CONTRIBUTE | NEW — because:
+```
+
+- **USE:** an existing adapter already fits; no new project.
+- **CONTRIBUTE:** fork the existing adapter repo and implement the missing feature or fix there. Do not start a second adapter for the same device without the user's confirmation.
+- **NEW:** only after the search and the user's agreement. Comment on or open an [adapter request](https://github.com/ioBroker/AdapterRequests/issues) (claim the work, add the repo link later).
+
+Do not create `io-package.json`, a GitHub repository, or a full project scaffold until the user has confirmed **USE**, **CONTRIBUTE**, or **NEW**.
 
 ## ioBroker rules
 
