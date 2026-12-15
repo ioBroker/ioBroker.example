@@ -78,7 +78,7 @@ If the user asks for support of a device or a service, check first whether an io
 
 ### Dependencies
 
-- Keep dependencies few and maintained, prefer Node.js built-ins. Runtime packages go into `dependencies`, everything else into `devDependencies`.
+- Keep dependencies few and maintained, prefer Node.js built-ins and import them with the `node:` prefix (`node:fs`, `node:path`). Runtime packages go into `dependencies`, everything else into `devDependencies`.
 - Install with `npm install <package>` so `package-lock.json` stays in sync, and commit both files.
 - Do not upgrade major versions of `@iobroker/*` packages, TypeScript or ESLint as a side effect of another task.
 

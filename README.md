@@ -7,35 +7,47 @@ Please use [`@iobroker/create-adapter`](https://github.com/ioBroker/create-adapt
 <!-- TODO: Links to documentation and stuff -->
 
 ## Templates
-Currently, the following templates are available:
+Currently, the following templates are available (generated with `@iobroker/create-adapter` v4.1.2):
 
-### Adapter and visualization
+### Adapter and visualization (vis-2 widgets)
 
 #### [JavaScript](JavaScriptVIS)
 
 #### [TypeScript](TypeScriptVIS)
 
-### Adapter only
+### Adapter with React admin UI (settings and tab)
+
+#### [JavaScript](JavaScriptReact)
+
+#### [TypeScript](TypeScriptReact)
+
+### Adapter only (JSON config admin UI)
 
 #### [JavaScript](JavaScript)
 
 #### [TypeScript](TypeScript)
 
-## [Visualization only](VIS)
+#### [TypeScript without build step](TypeScriptWithoutBuild)
+
+## [Visualization only (vis-2 widgets)](VIS)
 
 
 ## Features
 All templates come with the following features:
+* Node.js 22 or newer
 * IntelliSense (auto-completion and tooltips) in supporting editors
 * JavaScript only:
   * [ESLint](https://github.com/eslint/eslint) for code quality
   * Type checking based on the ioBroker declarations
 * TypeScript only:
   * [ESLint](https://github.com/eslint/eslint) for code quality
-  * [nyc](https://github.com/istanbuljs/nyc) for code coverage
-* Built-in component tests using `mocha` & `chai` (with `chai-as-promised`) and `sinon` (with `sinon-chai`) for:
+  * [nyc](https://github.com/istanbuljs/nyc) for code coverage (not in the template without build)
+* Built-in component tests using `mocha` and `node:assert` for:
   * Correctly defined package files
   * and your own tests
+* GitHub Actions for tests and releases, Dependabot with auto-merge
+* Release script ([`@alcalzone/release-script`](https://github.com/AlCalzone/release-script))
+* `AGENTS.md` with instructions for AI coding assistants
 * ... [and more to come](https://github.com/ioBroker/create-adapter/blob/master/README.md#roadmap)
 
 ## Anything missing?

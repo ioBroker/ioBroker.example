@@ -1,0 +1,7 @@
+# The templates are generated with @iobroker/create-adapter, which writes the line endings
+# of the operating system. Always store text files with LF, otherwise prettier (ESLint)
+# fails in the templates when they were generated on Windows.
+* text=auto eol=lf
+
+# IDE settings are not part of the templates
+.idea/** -text

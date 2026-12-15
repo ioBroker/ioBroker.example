@@ -31,7 +31,8 @@
     "@alcalzone/release-script-plugin-manual-review": "^5.2.0",
     "@iobroker/adapter-dev": "^2.0.0",
     "@iobroker/build-tools": "^4.0.0",
-    "@iobroker/testing": "^6.3.5",
+    "@iobroker/eslint-config": "^2.3.4",
+    "@iobroker/testing": "^6.3.6",
     "tsx": "^4.23.16"
   },
   "main": "widgets/template/customWidgets.js",

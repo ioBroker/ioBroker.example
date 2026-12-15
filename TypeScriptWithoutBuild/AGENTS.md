@@ -113,13 +113,13 @@ If the user asks for support of a device or a service, check first whether an io
 
 ### Dependencies
 
-- Keep dependencies few and maintained, prefer Node.js built-ins. Runtime packages go into `dependencies`, everything else into `devDependencies`.
+- Keep dependencies few and maintained, prefer Node.js built-ins and import them with the `node:` prefix (`node:fs`, `node:path`). Runtime packages go into `dependencies`, everything else into `devDependencies`.
 - Install with `npm install <package>` so `package-lock.json` stays in sync, and commit both files.
 - Do not upgrade major versions of `@iobroker/*` packages, TypeScript or ESLint as a side effect of another task.
 
 ### Tests
 
-- Unit tests are `*.test.ts` files next to the code (Mocha, Chai and Sinon from `@iobroker/testing`). Add tests for new logic.
+- Unit tests are `*.test.ts` files next to the code (Mocha from `@iobroker/testing`, assertions with `node:assert/strict`). Add tests for new logic.
 - `test/integration.js` uses `@iobroker/testing` to start the adapter in a real js-controller; add checks for new features there when it is practical.
 - Tests never call real cloud services with real credentials: mock the network.
 

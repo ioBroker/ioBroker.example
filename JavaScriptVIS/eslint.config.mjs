@@ -19,7 +19,7 @@ export default [
             'admin/blockly.js',
             '**/adapter-config.d.ts',
             'src-widgets/',
-            'widgets/'
+            'widgets/',
         ],
     },
     {

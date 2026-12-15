@@ -1,7 +1,7 @@
 'use strict';
 
 /*
- * Created with @iobroker/create-adapter v4.1.0
+ * Created with @iobroker/create-adapter v4.1.2
  */
 
 // The adapter-core module gives you access to the core ioBroker functions
@@ -9,7 +9,7 @@
 const utils = require('@iobroker/adapter-core');
 
 // Load your modules here, e.g.:
-// const fs = require('fs');
+// const fs = require('node:fs');
 
 class Template extends utils.Adapter {
     /**
