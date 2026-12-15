@@ -133,6 +133,7 @@ Do not create `io-package.json`, a GitHub repository, or a full project scaffold
 ### Translations, README and documentation
 
 - ioBroker supports 11 languages: en, de, ru, pt, nl, fr, it, es, pl, uk, zh-cn. Write new texts in English and let `npm run translate` create the others; do not remove languages. You may also translate into all languages yourself; either way, every language file must be complete and not left in English by mistake.
+- `npm run translate` is not always complete. After running it, check the non-English files for leftover English and translate those strings yourself or fix them with the user's help.
 - If the repository has `docs/en`, `docs/de`, and similar folders, use them for extended documentation in those languages.
 - Put **developer** documentation (build from source, debugging, contributing) in `DEVELOPMENT.md`, not in `README.md`.
 - `README.md` is in English: what the adapter does, which devices or services it supports, the configuration and the most important states. Keep `## Changelog` and `## License` as the last sections.
