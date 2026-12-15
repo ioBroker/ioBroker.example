@@ -112,8 +112,12 @@ If the user asks for support of a device or a service, check first whether an io
 
 ### Translations, README and documentation
 
-- ioBroker supports 11 languages: en, de, ru, pt, nl, fr, it, es, pl, uk, zh-cn. Write new texts in English and let `npm run translate` create the others; do not remove languages.
-- `README.md` is in English: what the adapter does, which devices or services it supports, the configuration and the most important states. Do not explain how to install from npm or GitHub, users install adapters through admin. Keep `## Changelog` and `## License` as the last sections.
+- ioBroker supports 11 languages: en, de, ru, pt, nl, fr, it, es, pl, uk, zh-cn. Write new texts in English and let `npm run translate` create the others; do not remove languages. You may also translate into all languages yourself; either way, every language file must be complete and not left in English by mistake.
+- If the repository has `docs/en`, `docs/de`, and similar folders, use them for extended documentation in those languages.
+- Put **developer** documentation (build from source, debugging, contributing) in `DEVELOPMENT.md`, not in `README.md`.
+- `README.md` is in English: what the adapter does, which devices or services it supports, the configuration and the most important states. Keep `## Changelog` and `## License` as the last sections.
+- Do not add installation instructions that use npm git URLs, GitHub checkouts, or release `.tgz` archives in any project documentation, especially not in `README.md`. End users install released adapters through ioBroker Admin or the CLI (`iob add <adapter-name>`).
+- If the README must mention installation at all, limit it to a short pointer to ioBroker Admin or `iob add <adapter-name>`.
 
 ### Dependencies
 
