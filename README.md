@@ -55,3 +55,6 @@ The templates are automatically generated using [`@iobroker/create-adapter`](htt
 
 ## For developers
 Please don't edit these files directly (except this README). Instead, the CI builds in the `create-adapter` repo should be updated.
+
+## License
+The examples are published under the [MIT License](LICENSE). Each template folder also contains the `LICENSE` that `@iobroker/create-adapter` generates for a new adapter; it names the placeholder author of the template, replace it with your own name in your adapter.
