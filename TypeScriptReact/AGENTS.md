@@ -77,6 +77,7 @@ If the user asks for support of a device or a service, check first whether an io
 - Describe every user-visible change in `README.md` under `### **WORK IN PROGRESS**` in the changelog section, one line per change. The release script turns it into the next version.
 - Keep `common.dependencies` (`js-controller`) and `common.globalDependencies` (`admin`) as `>=` versions. Never add `iobroker.js-controller` or `@iobroker/plugin-sentry` as npm dependencies.
 - Every config option needs a default value in `native`. Passwords, tokens and API keys go into **both** `encryptedNative` and `protectedNative`; js-controller decrypts them into `this.config` automatically.
+- Naming: use `bind` and `v6bind` for the address the adapter listens on; use `ip` (or a similar name) for the **target** host or device the adapter connects to. Do not use `bind` for a remote IP.
 - Keep `common.connectionType`, `common.dataSource` and `common.tier` correct when the adapter changes.
 - Validate against the [io-package.json schema](https://raw.githubusercontent.com/ioBroker/ioBroker.js-controller/master/schemas/io-package.json).
 
