@@ -47,6 +47,7 @@ npx @iobroker/repochecker https://github.com/Author/ioBroker.template --local
 - Weaken checks to make them pass: no `eslint-disable`, `@ts-ignore`, `any` casts, skipped tests or changes of the CI workflow as a workaround. Fix the cause.
 - Rewrite or reformat code that is not part of the task.
 - Commit secrets: no API keys, passwords, tokens or personal data in code, tests, fixtures, logs or commits.
+- Rewrite git history with `git commit --amend`, rebase, or force-push. These can destroy commits on shared branches; only do them when the user explicitly asks for it in clear words.
 
 ## Before you add something new
 
